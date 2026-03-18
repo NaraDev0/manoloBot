@@ -1,0 +1,14 @@
+{
+  "name": "manolo-bot",
+  "version": "1.0.0",
+  "description": "Bot Discord tout-en-un open-source gérant le réseau Be Focused",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1",
+    "dotenv": "^16.4.5",
+    "mongoose": "^8.2.1"
+  }
+}
