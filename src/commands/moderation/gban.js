@@ -1,7 +1,6 @@
 const { SlashCommandBuilder, PermissionFlagsBits, EmbedBuilder } = require('discord.js');
 const Guild = require('../../models/Guild');
 const Blacklist = require('../../models/Blacklist');
-if (interaction.user.id !== process.env.OWNER_ID && !config.superAdmins.includes(interaction.user.id))
 
 module.exports = {
     data: new SlashCommandBuilder()

@@ -1,13 +1,11 @@
 const { SlashCommandBuilder, PermissionFlagsBits, ActivityType, MessageFlags } = require('discord.js');
+const BotConfig = require('../../models/BotConfig'); // <-- C'EST LA LIGNE QUI MANQUAIT !
 
 module.exports = {
     data: new SlashCommandBuilder()
         .setName('setstatus')
         .setDescription('Modifie le statut et l\'activité du bot Manolo.')
-        // Réservé aux administrateurs
         .setDefaultMemberPermissions(PermissionFlagsBits.Administrator)
-        
-        // 1. Le type d'activité (Menu déroulant)
         .addStringOption(option =>
             option.setName('type')
             .setDescription('Le type d\'activité')
@@ -19,14 +17,10 @@ module.exports = {
                 { name: '🏆 Participe à', value: 'Competing' },
                 { name: '🔴 Streame', value: 'Streaming' }
             ))
-            
-        // 2. Le texte qui suit l'activité
         .addStringOption(option =>
             option.setName('texte')
             .setDescription('Le texte affiché (ex: "Be Focused", "vos tickets", etc.)')
             .setRequired(true))
-            
-        // 3. (Optionnel) L'état de la pastille de couleur
         .addStringOption(option =>
             option.setName('etat')
             .setDescription('La pastille de couleur du bot')
@@ -50,7 +44,7 @@ module.exports = {
         const text = interaction.options.getString('texte');
         const statusChoice = interaction.options.getString('etat') || 'online';
 
-        let activityType = 0; // Playing par défaut
+        let activityType = 0; 
         if (typeChoice === 'Playing') activityType = 0;
         if (typeChoice === 'Streaming') activityType = 1;
         if (typeChoice === 'Listening') activityType = 2;
@@ -60,7 +54,7 @@ module.exports = {
         // On met à jour le bot
         client.user.setPresence({ activities: [{ name: text, type: activityType }], status: statusChoice });
 
-        // On sauvegarde dans la base de données pour le prochain redémarrage !
+        // On sauvegarde dans la base de données
         config.statusType = activityType;
         config.statusText = text;
         config.statusState = statusChoice;
